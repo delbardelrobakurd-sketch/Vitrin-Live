@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Vitrin Live | ویترین — ویترین زنده و شبکه اجتماعی خرید و فروش" />
+  <title>Vitrin Live | ویترین</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/feed-grid.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="brand-wrap">
+      <button type="button" class="logo-btn" id="brandLogoBtn" aria-label="Vitrin Live Logo">
+        <img
+          src="./assets/logo.png"
+          alt="ویترین"
+          class="brand-logo"
+          id="brandLogoImg"
+          onerror="this.style.display='none'; document.getElementById('brandLogoFallback').style.display='inline-flex';"
+        />
+        <span class="brand-fallback" id="brandLogoFallback" style="display:none;">V</span>
+      </button>
+      <div class="brand-titles">
+        <h1 class="brand-title" data-i18n="appTitle">ویترین | Vitrin Live</h1>
+        <span class="brand-subtitle" data-i18n="appSubtitle">ویترین زنده و فید موبایل</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost" id="langToggleBtn" data-i18n="toggleLang">EN / FA</button>
+      <button type="button" class="btn btn-primary" id="openCreateBtn" data-i18n="newPost">+ آگهی / پست</button>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent">
+    <section class="toolbar" aria-label="فیلتر و جستجو">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="جستجو در ویترین..."
+        aria-label="جستجو"
+      />
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="chip active" data-category="all">همه</button>
+        <button type="button" class="chip" data-category="live">زنده</button>
+        <button type="button" class="chip" data-category="shop">فروشگاه</button>
+        <button type="button" class="chip" data-category="services">خدمات</button>
+      </div>
+    </section>
+
+    <section class="feed-grid" id="feedGrid" aria-live="polite"></section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <div class="modal-card" tabindex="-1">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailModalTitle">جزئیات</h2>
+        <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true" aria-hidden="true" hidden>
+    <div class="modal-card" tabindex="-1">
+      <div class="modal-header">
+        <h2 class="modal-title" data-i18n="ownerTitle">پنل مدیریت مالک</h2>
+        <button type="button" class="modal-close" data-close-modal="ownerModal" aria-label="بستن">✕</button>
+      </div>
+      <div class="modal-body" id="ownerModalBody">
+        <p data-i18n="ownerHint">دسترسی سریع مدیریت ویترین برای مالک فعال است.</p>
+        <button type="button" class="btn btn-ghost" id="resetSampleDataBtn">بازنشانی داده‌های نمونه</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function setModalState(modalId, isOpen) {
+        const modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.hidden = !isOpen;
+        modal.setAttribute('aria-hidden', String(!isOpen));
+        modal.classList.toggle('is-open', isOpen);
+        document.body.classList.toggle('modal-open', isOpen);
+        if (isOpen) {
+          const card = modal.querySelector('.modal-card');
+          if (card) card.focus();
+        }
+      }
+
+      window.VitrinModal = {
+        open: function (id) { setModalState(id, true); },
+        close: function (id) { setModalState(id, false); },
+        closeAll: function () {
+          document.querySelectorAll('.modal-backdrop').forEach(function (el) {
+            el.hidden = true;
+            el.setAttribute('aria-hidden', 'true');
+            el.classList.remove('is-open');
+          });
+          document.body.classList.remove('modal-open');
+        }
+      };
+
+      document.addEventListener('click', function (e) {
+        const closeBtn = e.target.closest('[data-close-modal]');
+        if (closeBtn) {
+          setModalState(closeBtn.getAttribute('data-close-modal'), false);
+          return;
+        }
+        if (e.target.classList.contains('modal-backdrop')) {
+          e.target.hidden = true;
+          e.target.setAttribute('aria-hidden', 'true');
+          e.target.classList.remove('is-open');
+          document.body.classList.remove('modal-open');
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          window.VitrinModal.closeAll();
+        }
+      });
+
+      const logoBtn = document.getElementById('brandLogoBtn');
+      if (logoBtn) {
+        let clickCount = 0;
+        let timer = null;
+        logoBtn.addEventListener('click', function () {
+          clickCount += 1;
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            clickCount = 0;
+          }, 650);
+          if (clickCount >= 3) {
+            clickCount = 0;
+            clearTimeout(timer);
+            window.VitrinModal.open('ownerModal');
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    })();
+  </script>
+
+  <script src="./js/i18n.js" defer></script>
+  <script src="./js/store.js" defer></script>
+  <script src="./js/ui-modals.js" defer></script>
+  <script src="./js/feed.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
