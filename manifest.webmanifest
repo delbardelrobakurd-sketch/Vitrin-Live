@@ -1,0 +1,15 @@
+{
+  "name": "Vitrin Live | ویترین زنده",
+  "short_name": "Vitrin Live",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "./assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
