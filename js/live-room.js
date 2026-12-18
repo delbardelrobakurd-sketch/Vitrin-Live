@@ -3,6 +3,9 @@
   let activeChannel = null;
   let localStream = null;
   let currentPostId = null;
+
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
   let giftCooldown = false;
   let roomMessages = [];
 
@@ -326,6 +329,10 @@
 
     async function sendGiftOrMsg(giftLabel) {
       if (!currentPostId || !window.VitrinDB) return;
+      if (!UUID_RE.test(String(currentPostId))) {
+        appendMessage({ id: "err-" + Date.now(), sender: "System", body: "Error: این پست هنوز در دیتابیس ثبت نشده است؛ چند ثانیه صبر کنید یا صفحه را رفرش کنید.", isError: true });
+        return;
+      }
       const sender = (senderInput.value || "").trim() || "\u0628\u06CC\u0646\u0646\u062F\u0647";
       try { localStorage.setItem(NAME_KEY, sender); } catch (_) {}
 
