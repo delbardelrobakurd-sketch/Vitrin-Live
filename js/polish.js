@@ -27,6 +27,11 @@
     setTimeout(() => tag.remove(), 1200);
   }
 
+  function getPostMedia(post) {
+    if (!post) return "";
+    return post.media_url || post.image_url || post.mediaUrl || "";
+  }
+
   function applyCardMedia() {
     const grid = document.getElementById("feedGrid");
     const items = window.VitrinStore && window.VitrinStore.loadAll ? window.VitrinStore.loadAll() : [];
@@ -35,12 +40,28 @@
 
     Array.from(grid.children).forEach((card, idx) => {
       const post = (card.dataset && card.dataset.postId && byId.get(String(card.dataset.postId))) || items[idx];
-      if (!post) return;
-      const url = post.media_url || post.image_url;
+      const url = getPostMedia(post);
       if (!url || url.startsWith("./assets/logo.png")) return;
       const img = card.querySelector("img");
       if (img && img.src !== url) img.src = url;
     });
+  }
+
+  function syncCreatePayloadMedia() {
+    document.addEventListener("submit", (e) => {
+      const form = e.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      const uploaded = form.dataset && form.dataset.uploadedMediaUrl;
+      if (!uploaded) return;
+      let hidden = form.querySelector('input[name="media_url"]');
+      if (!hidden) {
+        hidden = document.createElement("input");
+        hidden.type = "hidden";
+        hidden.name = "media_url";
+        form.appendChild(hidden);
+      }
+      hidden.value = uploaded;
+    }, true);
   }
 
   document.addEventListener("click", (e) => {
@@ -49,9 +70,10 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => {
-    setTimeout(applyCardMedia, 400);
+    syncCreatePayloadMedia();
+    setTimeout(applyCardMedia, 300);
     const grid = document.getElementById("feedGrid");
-    if (grid) new MutationObserver(applyCardMedia).observe(grid, { childList: true });
+    if (grid) new MutationObserver(applyCardMedia).observe(grid, { childList: true, subtree: true });
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
