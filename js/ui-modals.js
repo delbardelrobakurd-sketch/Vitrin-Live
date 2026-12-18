@@ -8,7 +8,7 @@ window.VitrinUI = (function () {
     bodyEl.innerHTML = '';
 
     const img = document.createElement('img');
-    img.src = item.image || './assets/logo.png';
+    img.src = item.media_url || item.image_url || item.image || "./assets/logo.png";
     img.alt = item.title;
     img.className = 'feed-thumb';
     img.style.marginBottom = '10px';

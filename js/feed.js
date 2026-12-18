@@ -30,7 +30,7 @@ window.VitrinFeed = (function () {
 
       const img = document.createElement('img');
       img.className = 'feed-thumb';
-      img.src = item.image || './assets/logo.png';
+      img.src = item.media_url || item.image_url || item.image || "./assets/logo.png";
       img.alt = item.title;
       img.loading = 'lazy';
 
