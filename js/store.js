@@ -42,8 +42,16 @@
       price: item.price || "",
       badge: item.badge || (item.category === "live" ? "LIVE" : ""),
       description: item.description || "",
-      media_url: item.media_url || item.image_url || "./assets/logo.png",
-      image_url: item.image_url || item.media_url || "./assets/logo.png",
+      media_url: (() => {
+  const u = window.__VITRIN_LAST_UPLOAD_URL || "";
+  const cand = [item.media_url, item.image_url, u].find((x) => x && !String(x).endsWith("logo.png"));
+  return cand || u || "./assets/logo.png";
+})(),
+      image_url: (() => {
+  const u = window.__VITRIN_LAST_UPLOAD_URL || "";
+  const cand = [item.media_url, item.image_url, u].find((x) => x && !String(x).endsWith("logo.png"));
+  return cand || u || "./assets/logo.png";
+})(),
       is_live: item.category === "live" || Boolean(item.is_live),
       created_at: new Date().toISOString()
     };
