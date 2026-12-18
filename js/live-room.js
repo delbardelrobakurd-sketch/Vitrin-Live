@@ -120,12 +120,12 @@
     });
 
     async function sendGiftOrMsg(giftLabel) {
-      const text = giftLabel ? `هدیه ارسال کرد: ${giftLabel}` : msgInput.value.trim();
+      const cleanGift = giftLabel || "Gift"; const text = giftLabel ? `Sent gift: ${cleanGift}` : msgInput.value.trim();
       if (!text || !currentPostId || !window.VitrinDB) return;
       const sender = senderInput.value.trim() || "بیننده";
       if (!giftLabel) msgInput.value = "";
       const { error } = await window.VitrinDB.sendRoomMessage(currentPostId, text, sender, giftLabel);
-      if (error) console.error("sendRoomMessage error:", error);
+      if (error) { console.error("sendRoomMessage error:", error); appendMessage({ id: "err-" + Date.now(), sender: "System", body: "Error: " + (error.message || error.code || "insert failed") }); return; }
     }
 
     [giftRose, giftHeart, giftGem].forEach((btn) => {
