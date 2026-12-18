@@ -72,6 +72,14 @@
   document.addEventListener("DOMContentLoaded", () => {
     syncCreatePayloadMedia();
     setTimeout(applyCardMedia, 300);
+     function syncDetailModalMedia() {
+       const url = window.__VITRIN_LAST_UPLOAD_URL;
+       if (!url) return;
+       document.querySelectorAll(".modal-backdrop.is-open img, #detailModal img").forEach((img) => {
+         if (img.id !== "vlrCoverImg" && img.src.includes("logo.png")) img.src = url;
+       });
+     }
+     new MutationObserver(syncDetailModalMedia).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["class"] });
     const grid = document.getElementById("feedGrid");
     if (grid) new MutationObserver(applyCardMedia).observe(grid, { childList: true, subtree: true });
     if ("serviceWorker" in navigator) {
