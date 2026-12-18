@@ -9,14 +9,25 @@
       price: "رایگان",
       badge: "LIVE",
       description: "پخش زنده و گفتگوی مستقیم با فروشنده",
-      media_url: "./assets/logo.png",
-      image_url: "./assets/logo.png",
+      media_url: resolveUploadedMediaUrl(item),
+      image_url: resolveUploadedMediaUrl(item),
       is_live: true,
       created_at: new Date().toISOString()
     }
   ];
 
-  function loadAll() {
+  
+function resolveUploadedMediaUrl(item) {
+  const candidates = [
+    item && item.media_url,
+    item && item.image_url,
+    window.__VITRIN_LAST_UPLOAD_URL
+  ];
+  const found = candidates.find((u) => typeof u === "string" && u.trim() && !u.includes("logo.png"));
+  return found ? found.trim() : "./assets/logo.png";
+}
+
+function loadAll() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultItems.slice();

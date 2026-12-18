@@ -81,3 +81,21 @@
     }
   });
 })();
+
+
+document.addEventListener("submit", function (e) {
+  const form = e.target;
+  if (!(form instanceof HTMLFormElement)) return;
+  const uploaded = (form.dataset && form.dataset.uploadedMediaUrl) || window.__VITRIN_LAST_UPLOAD_URL;
+  if (!uploaded) return;
+  ["media_url", "image_url"].forEach((name) => {
+    let input = form.querySelector(`[name="${name}"]`);
+    if (!input) {
+      input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      form.appendChild(input);
+    }
+    input.value = uploaded;
+  });
+}, true);
