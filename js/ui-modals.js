@@ -64,11 +64,19 @@ window.VitrinUI = (function () {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         const fd = new FormData(form);
-        const created = window.VitrinStore.addItem({
-          title: fd.get('title'),
-          category: fd.get('category'),
-          price: fd.get('price')
-        });
+        const uploadedUrl =
+            fd.get('media_url') ||
+            fd.get('image_url') ||
+            (form.dataset && form.dataset.uploadedMediaUrl) ||
+            window.__VITRIN_LAST_UPLOAD_URL ||
+            './assets/logo.png';
+          const created = window.VitrinStore.addItem({
+            title: fd.get('title'),
+            category: fd.get('category'),
+            price: fd.get('price'),
+            media_url: uploadedUrl,
+            image_url: uploadedUrl
+          });
         if (window.VitrinModal) window.VitrinModal.close('detailModal');
         if (typeof onCreated === 'function') onCreated(created);
       });
