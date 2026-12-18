@@ -65,3 +65,19 @@
     }
   });
 })();
+
+(function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.VitrinStore || typeof window.VitrinStore.syncFromCloud !== "function") return;
+    window.VitrinStore.syncFromCloud().then(function () {
+      if (typeof refreshFeed === "function") refreshFeed();
+    });
+    if (window.VitrinDB && typeof window.VitrinDB.subscribePosts === "function") {
+      window.VitrinDB.subscribePosts(function () {
+        window.VitrinStore.syncFromCloud().then(function () {
+          if (typeof refreshFeed === "function") refreshFeed();
+        });
+      });
+    }
+  });
+})();
