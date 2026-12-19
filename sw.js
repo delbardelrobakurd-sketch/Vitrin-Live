@@ -1,7 +1,7 @@
-const CACHE_NAME = "vitrin-cache-20261220-v3";
+const CACHE_NAME = "vitrin-cache-20261220-fix4";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./", "./index.html", "./assets/icons/vitrin-logo-1.svg"]).catch(() => {})));
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./", "./index.html"]).catch(() => {})));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -11,11 +11,5 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match(e.request))
-  );
+  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });
