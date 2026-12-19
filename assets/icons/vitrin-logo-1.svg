@@ -1,29 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="28%" stop-color="#fde047"/>
-      <stop offset="65%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#78350f"/>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#92400e"/>
     </linearGradient>
-    <radialGradient id="bg1" cx="40%" cy="25%" r="75%">
-      <stop offset="0%" stop-color="#581c87"/>
-      <stop offset="65%" stop-color="#1e0936"/>
-      <stop offset="100%" stop-color="#090312"/>
-    </radialGradient>
-    <radialGradient id="gem1" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#fda4af"/>
-      <stop offset="55%" stop-color="#e11d48"/>
-      <stop offset="100%" stop-color="#4c0519"/>
+    <radialGradient id="bg2" cx="35%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="65%" stop-color="#140b2e"/>
+      <stop offset="100%" stop-color="#070312"/>
     </radialGradient>
   </defs>
-  <circle cx="128" cy="128" r="118" fill="url(#bg1)" stroke="rgba(251,191,36,.45)" stroke-width="4"/>
-  <path d="M40 162 L28 84 L78 120 L128 56 L178 120 L228 84 L216 162 Z" fill="url(#g1)" stroke="#fef08a" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M28 84 L58 162 L78 120 Z" fill="rgba(255,255,255,.22)"/>
-  <path d="M228 84 L198 162 L178 120 Z" fill="rgba(0,0,0,.25)"/>
-  <rect x="46" y="160" width="164" height="32" rx="12" fill="url(#g1)" stroke="#fffbeb" stroke-width="2"/>
-  <circle cx="128" cy="176" r="10" fill="url(#gem1)" stroke="#fef08a" stroke-width="2"/>
-  <circle cx="80" cy="176" r="6" fill="#f472b6"/>
-  <circle cx="176" cy="176" r="6" fill="#f472b6"/>
-  <circle cx="128" cy="52" r="7" fill="#fffbeb"/>
+  <circle cx="128" cy="128" r="118" fill="url(#bg2)" stroke="rgba(56,189,248,.5)" stroke-width="4"/>
+  <polygon points="128,46 164,116 226,88 202,166 54,166 30,88 92,116" fill="url(#g2)" stroke="#e0f2fe" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="48" y="162" width="160" height="30" rx="11" fill="#0f172a" stroke="url(#g2)" stroke-width="3"/>
+  <polygon points="128,166 138,177 128,188 118,177" fill="#22d3ee"/>
+  <circle cx="82" cy="177" r="6" fill="#fde047"/>
+  <circle cx="174" cy="177" r="6" fill="#fde047"/>
 </svg>
