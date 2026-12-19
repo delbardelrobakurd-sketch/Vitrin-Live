@@ -1,21 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="ringG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="50%" stop-color="#f4a28c"/>
-      <stop offset="100%" stop-color="#ec4899"/>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
-    <radialGradient id="coreG" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="55%" stop-color="#f472b6"/>
-      <stop offset="100%" stop-color="#9333ea"/>
-    </radialGradient>
+    <linearGradient id="v2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
   </defs>
-  <circle cx="128" cy="128" r="112" fill="none" stroke="url(#ringG)" stroke-width="10" stroke-dasharray="280 90" stroke-linecap="round">
-    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="128" cy="128" r="88" fill="url(#coreG)">
-    <animate attributeName="r" values="86;92;86" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <path d="M62 162L48 92l44 28 36-46 36 46 44-28-14 70H62zm12 18h108v16H74v-16z" fill="#14081d"/>
+  <rect x="26" y="26" width="204" height="204" rx="58" fill="#120b22" stroke="url(#bg2)" stroke-width="10">
+    <animate attributeName="rx" values="52;66;52" dur="2.8s" repeatCount="indefinite"/>
+  </rect>
+  <path d="M56 76L128 188L200 76" fill="none" stroke="url(#v2)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M88 76L128 138L168 76" fill="none" stroke="#f472b6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
