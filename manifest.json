@@ -9,13 +9,7 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "./assets/logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "./assets/logos/woman-royal.svg",
+      "src": "./assets/logos/woman-glamour.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
