@@ -1,58 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="hornG" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#d97706"/>
-      <stop offset="50%" stop-color="#fde047"/>
-      <stop offset="100%" stop-color="#fffbeb"/>
+    <linearGradient id="gCrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
     </linearGradient>
-    <linearGradient id="maneG" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="gMane" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="50%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
     </linearGradient>
-    <linearGradient id="wingG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="50%" stop-color="#fbcfe8"/>
-      <stop offset="100%" stop-color="#c084fc"/>
-    </linearGradient>
-    <filter id="glowS">
-      <feGaussianBlur stdDeviation="6" result="blur"/>
-      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
+    <radialGradient id="gHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(244,114,182,0.35)"/>
+      <stop offset="60%" stop-color="rgba(192,132,252,0.12)"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
   </defs>
-
-  <circle cx="128" cy="128" r="112" fill="none" stroke="rgba(244,114,182,0.3)" stroke-width="3" stroke-dasharray="10 12">
-    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="10s" repeatCount="indefinite"/>
+  <circle cx="128" cy="128" r="118" fill="url(#gHalo)"/>
+  <circle cx="128" cy="128" r="106" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="3" stroke-dasharray="10 12">
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="9s" repeatCount="indefinite"/>
   </circle>
-
-  <!-- کاراکتر اسب شاخدار متحرک (طرح ۴ بالدار با تاج) -->
-  <g transform="translate(0, 0)">
-    <animateTransform attributeName="transform" type="translate" values="0,3; 0,-7; 0,3" dur="2.6s" repeatCount="indefinite"/>
-    
-    <!-- بال‌های فانتزی متحرک -->
-    <g filter="url(#glowS)">
-      <path d="M82 136 C62 136, 42 152, 46 174 C48 184, 62 188, 76 178 C70 162, 76 146, 82 136 Z" fill="url(#wingG)"/>
-      <path d="M174 136 C194 136, 214 152, 210 174 C208 184, 194 188, 180 178 C186 162, 180 146, 174 136 Z" fill="url(#wingG)"/>
-    </g>
-
-    <!-- یال رنگین‌کمانی -->
-    <path d="M116 70 C74 72, 58 106, 62 148 C64 172, 84 186, 96 188 C84 162, 90 138, 110 126 C96 114, 102 88, 118 80 Z" fill="url(#maneG)"/>
-
-    <!-- تاج طلایی کوچک -->
-    <path d="M124 58 L114 44 L126 50 L136 38 L146 50 L158 44 L148 58 Z" fill="url(#hornG)" stroke="#fff" stroke-width="1"/>
-
-    <!-- شاخ طلایی -->
-    <path d="M118 64 L142 16 L134 68 Z" fill="url(#hornG)"/>
-
-    <!-- صورت و بدن -->
-    <path d="M106 82 C134 70, 168 88, 178 116 L188 138 C192 150, 182 162, 168 162 L146 160 C136 174, 122 184, 102 184 L96 140 C94 112, 98 90, 106 82 Z" fill="#fff5f5" stroke="#fbcfe8" stroke-width="1.5"/>
-
-    <!-- چشم‌های درشت و گونه -->
-    <circle cx="144" cy="116" r="10" fill="#4c1d95"/>
-    <circle cx="142" cy="113" r="4" fill="#ffffff"/>
-    <ellipse cx="148" cy="134" rx="8" ry="4.5" fill="#f472b6" opacity="0.6"/>
-
-    <!-- ستاره سینه -->
-    <path d="M128 144 l3 6 6 1 -5 4 2 6 -6-3 -6 3 2-6 -5-4 6-1 z" fill="#fef08a" stroke="#d97706" stroke-width="1"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,4; 0,-7; 0,4" dur="2.6s" repeatCount="indefinite"/>
+    <path d="M98 62 L128 18 L142 66 Z" fill="url(#gCrown)"/>
+    <path d="M76 80 L68 50 L98 66 L128 42 L158 66 L188 50 L180 80 Z" fill="url(#gCrown)" stroke="#fef08a" stroke-width="1.5"/>
+    <path d="M70 128 C64 90, 92 66, 128 66 C164 66, 192 90, 186 128 C184 166, 160 192, 128 194 C96 192, 72 166, 70 128 Z" fill="#fff5f7" stroke="#fbcfe8" stroke-width="2"/>
+    <path d="M78 104 C56 114, 52 148, 72 174 C72 146, 82 128, 96 118 Z" fill="url(#gMane)"/>
+    <path d="M178 104 C200 114, 204 148, 184 174 C184 146, 174 128, 160 118 Z" fill="url(#gMane)"/>
+    <circle cx="104" cy="128" r="11" fill="#3b0764"/>
+    <circle cx="152" cy="128" r="11" fill="#3b0764"/>
+    <circle cx="100" cy="124" r="4" fill="#fff"/>
+    <circle cx="148" cy="124" r="4" fill="#fff"/>
+    <ellipse cx="90" cy="144" rx="8" ry="5" fill="#f472b6" opacity="0.55"/>
+    <ellipse cx="166" cy="144" rx="8" ry="5" fill="#f472b6" opacity="0.55"/>
+    <path d="M114 156 Q128 168 142 156" fill="none" stroke="#be185d" stroke-width="4" stroke-linecap="round"/>
   </g>
 </svg>
