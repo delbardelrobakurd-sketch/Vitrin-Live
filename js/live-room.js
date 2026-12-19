@@ -497,7 +497,7 @@
         urlInput.value = url;
         urlInput.dispatchEvent(new Event("input", { bubbles: true }));
       }
-      form.dataset.uploadedMediaUrl = url;
+      form.dataset.uploadedMediaUrl = url; window.__VITRIN_LAST_UPLOAD_URL = url;
       previewImg.src = url;
       previewImg.style.display = "block";
       statusText.textContent = "\u0639\u06A9\u0633 \u0628\u0627 \u0645\u0648\u0641\u0642\u06CC\u062A \u0622\u067E\u0644\u0648\u062F \u0634\u062F";
