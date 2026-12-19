@@ -1,15 +1,13 @@
 (function () {
-  const BUILD_VER = "20261220-purge";
+  const VER = "20261220-v3";
   try {
-    if (localStorage.getItem("vitrin_build_ver") !== BUILD_VER) {
-      localStorage.setItem("vitrin_build_ver", BUILD_VER);
+    if (localStorage.getItem("vitrin_build_ver") !== VER) {
+      localStorage.setItem("vitrin_build_ver", VER);
       if ("caches" in window) {
         caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
       }
       if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.getRegistrations().then((regs) => {
-          regs.forEach((r) => r.update());
-        });
+        navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.update()));
       }
     }
   } catch (_) {}
@@ -20,15 +18,28 @@
   splash.id = "vitrinUnicornSplash";
   splash.style.cssText = `
     position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:14px;
-    background:radial-gradient(circle at center,#2a1046 0%,#090512 75%);
-    transition:opacity .45s ease,visibility .45s ease;
+    align-items:center;justify-content:center;gap:14px;padding:24px;
+    background:#090616;transition:opacity .4s ease,visibility .4s ease;
   `;
-  splash.innerHTML = `
-    <img src="./assets/icons/vitrin-unicorn-splash.svg?v=${BUILD_VER}" alt="Vitrin Live" style="width:190px;height:190px;filter:drop-shadow(0 0 24px rgba(244,114,182,.55));" />
-    <div style="font-family:system-ui,sans-serif;font-size:24px;font-weight:900;background:linear-gradient(90deg,#fde047,#f4a28c,#ec4899,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Vitrin Live</div>
-    <button id="vitrinSplashSkip" type="button" style="margin-top:6px;padding:6px 14px;border-radius:999px;border:1px solid rgba(253,224,71,.4);background:rgba(255,255,255,.08);color:#fde68a;font-size:12px;cursor:pointer;">رد کردن</button>
-  `;
+
+  const img = document.createElement("img");
+  img.alt = "Vitrin Live Splash";
+  img.style.cssText = "width:min(82vw,340px);max-height:68vh;object-fit:contain;border-radius:24px;box-shadow:0 0 36px rgba(251,191,36,.35);";
+  img.onerror = function () {
+    if (!this.dataset.fb) {
+      this.dataset.fb = "1";
+      this.src = "./assets/icons/vitrin-logo-1.svg?v=" + VER;
+    }
+  };
+  img.src = "./assets/icons/vitrin-unicorn-splash.jpg?v=" + VER;
+
+  const skip = document.createElement("button");
+  skip.type = "button";
+  skip.textContent = "رد کردن";
+  skip.style.cssText = "padding:7px 18px;border-radius:999px;border:1px solid rgba(253,224,71,.45);background:rgba(255,255,255,.08);color:#fef08a;font-size:13px;cursor:pointer;";
+
+  splash.appendChild(img);
+  splash.appendChild(skip);
 
   const mount = () => { if (!document.getElementById("vitrinUnicornSplash")) document.body.appendChild(splash); };
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
@@ -36,9 +47,9 @@
   const hide = () => {
     splash.style.opacity = "0";
     splash.style.visibility = "hidden";
-    setTimeout(() => splash.remove(), 480);
+    setTimeout(() => splash.remove(), 420);
   };
-  splash.addEventListener("click", (e) => { if (e.target.id === "vitrinSplashSkip") hide(); });
-  window.addEventListener("load", () => setTimeout(hide, 1100));
-  setTimeout(hide, 2400);
+  skip.addEventListener("click", hide);
+  window.addEventListener("load", () => setTimeout(hide, 1400));
+  setTimeout(hide, 3200);
 })();
