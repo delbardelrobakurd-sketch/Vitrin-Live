@@ -1,4 +1,4 @@
-const CACHE_NAME = "vitrin-cache-crown2";
+const CACHE_NAME = "vitrin-cache-crown3";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(["./", "./index.html"]).catch(() => {})));

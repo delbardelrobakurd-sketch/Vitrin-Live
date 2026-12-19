@@ -1,21 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="30%" stop-color="#fde047"/>
-      <stop offset="65%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#92400e"/>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#db2777"/>
     </linearGradient>
-    <radialGradient id="bg2" cx="35%" cy="25%" r="75%">
-      <stop offset="0%" stop-color="#1e3a8a"/>
-      <stop offset="65%" stop-color="#140b2e"/>
-      <stop offset="100%" stop-color="#070312"/>
+    <radialGradient id="bg3" cx="50%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="65%" stop-color="#1c092b"/>
+      <stop offset="100%" stop-color="#090312"/>
     </radialGradient>
   </defs>
-  <circle cx="128" cy="128" r="118" fill="url(#bg2)" stroke="rgba(56,189,248,.5)" stroke-width="4"/>
-  <polygon points="128,46 164,116 226,88 202,166 54,166 30,88 92,116" fill="url(#g2)" stroke="#e0f2fe" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="48" y="162" width="160" height="30" rx="11" fill="#0f172a" stroke="url(#g2)" stroke-width="3"/>
-  <polygon points="128,166 138,177 128,188 118,177" fill="#22d3ee"/>
-  <circle cx="82" cy="177" r="6" fill="#fde047"/>
-  <circle cx="174" cy="177" r="6" fill="#fde047"/>
+  <circle cx="128" cy="128" r="118" fill="url(#bg3)" stroke="rgba(244,114,182,.55)" stroke-width="4"/>
+  <path d="M46 164 L34 96 L82 126 L128 74 L174 126 L222 96 L210 164 Z" fill="url(#g3)" stroke="#fff1f2" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="128,28 138,52 164,54 144,71 150,96 128,82 106,96 112,71 92,54 118,52" fill="#fde047" stroke="#fffbeb" stroke-width="2"/>
+  <rect x="50" y="162" width="156" height="30" rx="12" fill="#2a0924" stroke="#fde047" stroke-width="2.5"/>
+  <circle cx="128" cy="177" r="7" fill="#fde047"/>
 </svg>
