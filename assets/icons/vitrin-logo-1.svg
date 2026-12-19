@@ -1,62 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <!-- گرادیان سه‌بعدی متالیک طلایی برای تاج -->
-    <linearGradient id="gold3D" x1="0%" y1="0%" x2="100%" y2="100%">
+    <!-- گرادیان طلایی تاج اسب شاخدار -->
+    <linearGradient id="unicornCrownG" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="15%" stop-color="#fef08a"/>
-      <stop offset="45%" stop-color="#fbbf24"/>
-      <stop offset="75%" stop-color="#d97706"/>
+      <stop offset="20%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="80%" stop-color="#d97706"/>
       <stop offset="100%" stop-color="#78350f"/>
     </linearGradient>
-    <radialGradient id="gemG" cx="40%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="60%" stop-color="#ec4899"/>
+    <radialGradient id="gemPink" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fbcfe8"/>
+      <stop offset="50%" stop-color="#ec4899"/>
       <stop offset="100%" stop-color="#9d174d"/>
     </radialGradient>
-    <radialGradient id="core3D" cx="35%" cy="30%" r="75%">
-      <stop offset="0%" stop-color="#2e1065"/>
-      <stop offset="45%" stop-color="#1e0b36"/>
-      <stop offset="100%" stop-color="#090314"/>
+    <radialGradient id="coreDark" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#3b1354"/>
+      <stop offset="60%" stop-color="#180726"/>
+      <stop offset="100%" stop-color="#0a0311"/>
     </radialGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
+    <filter id="crownGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
       <feComposite in="SourceGraphic" in2="blur" operator="over"/>
-    </filter>
-    <filter id="shadow">
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.6"/>
     </filter>
   </defs>
 
-  <!-- هاله بیرونی نرم -->
-  <circle cx="128" cy="128" r="114" fill="none" stroke="rgba(251, 191, 36, 0.15)" stroke-width="8" filter="url(#glow)"/>
-
-  <!-- مدار چرخان با نقطه زنده فیروزه‌ای -->
-  <circle cx="128" cy="128" r="110" fill="none" stroke="rgba(251, 191, 36, 0.45)" stroke-width="5" stroke-dasharray="14 12"/>
+  <!-- مدار بیرونی با نقطه چرخان فیروزه‌ای -->
+  <circle cx="128" cy="128" r="112" fill="none" stroke="rgba(251, 191, 36, 0.4)" stroke-width="4.5" stroke-dasharray="14 12"/>
   <g>
-    <circle cx="128" cy="18" r="11" fill="#22d3ee" filter="url(#glow)"/>
+    <circle cx="128" cy="16" r="11" fill="#22d3ee" filter="url(#crownGlow)"/>
     <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="3.2s" repeatCount="indefinite"/>
   </g>
 
-  <!-- هسته ۳بعدی عمیق -->
-  <circle cx="128" cy="128" r="86" fill="url(#core3D)" filter="url(#shadow)">
+  <!-- هسته ۳بعدی -->
+  <circle cx="128" cy="128" r="86" fill="url(#coreDark)">
     <animate attributeName="r" values="84;88;84" dur="2.4s" repeatCount="indefinite"/>
   </circle>
 
-  <!-- تاج سه‌بعدی مجلل با برجستگی و نگین -->
-  <g filter="url(#shadow)">
-    <!-- سایه و پایه زیرین تاج -->
-    <path d="M52 154 L44 88 L88 116 L128 66 L168 116 L212 88 L204 154 Z" fill="url(#gold3D)" stroke="#fffbeb" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- تیغه‌های برجسته سه‌بعدی -->
-    <path d="M44 88 L68 154 L128 66 Z" fill="rgba(255,255,255,0.15)"/>
-    <path d="M212 88 L188 154 L128 66 Z" fill="rgba(0,0,0,0.2)"/>
-    <!-- نگین‌های روی قله‌های تاج -->
-    <circle cx="44" cy="88" r="5" fill="url(#gemG)"/>
-    <circle cx="88" cy="116" r="4.5" fill="#22d3ee"/>
-    <circle cx="128" cy="66" r="6.5" fill="url(#gemG)"/>
-    <circle cx="168" cy="116" r="4.5" fill="#22d3ee"/>
-    <circle cx="212" cy="88" r="5" fill="url(#gemG)"/>
-    <!-- پایه پایینی تزیین‌شده -->
-    <path d="M64 168h128v14H64z" fill="url(#gold3D)" stroke="#fef08a" stroke-width="1.5" rx="4"/>
-    <rect x="76" y="172" width="104" height="6" rx="3" fill="#ec4899"/>
+  <!-- تاج طلایی مجلل اسب شاخدار با نگین‌های صورتی و نگین مرکزی -->
+  <g>
+    <!-- پایه و دیواره اصلی تاج -->
+    <path d="M54 152 L42 84 L86 114 L128 62 L170 114 L214 84 L202 152 Z" fill="url(#unicornCrownG)" stroke="#fffbeb" stroke-width="2" stroke-linejoin="round"/>
+    
+    <!-- سایه‌ها و برجستگی‌های سه‌بعدی روی تیغه‌ها -->
+    <path d="M42 84 L64 152 L128 62 Z" fill="rgba(255,255,255,0.18)"/>
+    <path d="M214 84 L192 152 L128 62 Z" fill="rgba(0,0,0,0.22)"/>
+
+    <!-- نگین‌های درخشان نوک تیغه‌ها -->
+    <circle cx="42" cy="84" r="5" fill="url(#gemPink)"/>
+    <circle cx="86" cy="114" r="4.5" fill="#22d3ee"/>
+    <circle cx="128" cy="62" r="6.5" fill="url(#gemPink)" filter="url(#crownGlow)"/>
+    <circle cx="170" cy="114" r="4.5" fill="#22d3ee"/>
+    <circle cx="214" cy="84" r="5" fill="url(#gemPink)"/>
+
+    <!-- نوار پایینی تزیین‌شده با جواهر -->
+    <path d="M62 164h132v15H62z" fill="url(#unicornCrownG)" stroke="#fef08a" stroke-width="1.5" rx="3.5"/>
+    <rect x="74" y="168" width="108" height="6" rx="3" fill="#ec4899"/>
   </g>
 </svg>
