@@ -1,48 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
     <linearGradient id="hornG" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="50%" stop-color="#fef08a"/>
-      <stop offset="100%" stop-color="#ffffff"/>
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#fffbeb"/>
     </linearGradient>
     <linearGradient id="maneG" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f472b6"/>
       <stop offset="50%" stop-color="#c084fc"/>
       <stop offset="100%" stop-color="#22d3ee"/>
     </linearGradient>
-    <linearGradient id="faceG" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fff1f2"/>
-      <stop offset="100%" stop-color="#fbcfe8"/>
+    <linearGradient id="wingG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#c084fc"/>
     </linearGradient>
+    <filter id="glowS">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
   </defs>
-  <!-- هاله چرخان دور اسب شاخدار -->
-  <circle cx="128" cy="128" r="108" fill="none" stroke="rgba(244,114,182,0.35)" stroke-width="4" stroke-dasharray="12 10">
-    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="8s" repeatCount="indefinite"/>
+
+  <circle cx="128" cy="128" r="112" fill="none" stroke="rgba(244,114,182,0.3)" stroke-width="3" stroke-dasharray="10 12">
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="10s" repeatCount="indefinite"/>
   </circle>
-  <!-- اسب شاخدار شناور -->
-  <g>
-    <animateTransform attributeName="transform" type="translate" values="0,4; 0,-8; 0,4" dur="2.4s" repeatCount="indefinite"/>
+
+  <!-- کاراکتر اسب شاخدار متحرک (طرح ۴ بالدار با تاج) -->
+  <g transform="translate(0, 0)">
+    <animateTransform attributeName="transform" type="translate" values="0,3; 0,-7; 0,3" dur="2.6s" repeatCount="indefinite"/>
+    
+    <!-- بال‌های فانتزی متحرک -->
+    <g filter="url(#glowS)">
+      <path d="M82 136 C62 136, 42 152, 46 174 C48 184, 62 188, 76 178 C70 162, 76 146, 82 136 Z" fill="url(#wingG)"/>
+      <path d="M174 136 C194 136, 214 152, 210 174 C208 184, 194 188, 180 178 C186 162, 180 146, 174 136 Z" fill="url(#wingG)"/>
+    </g>
+
     <!-- یال رنگین‌کمانی -->
-    <path d="M112 72 C76 74, 58 106, 62 146 C64 170, 82 184, 96 188 C86 164, 90 140, 108 128 C96 116, 102 90, 118 82 Z" fill="url(#maneG)"/>
+    <path d="M116 70 C74 72, 58 106, 62 148 C64 172, 84 186, 96 188 C84 162, 90 138, 110 126 C96 114, 102 88, 118 80 Z" fill="url(#maneG)"/>
+
+    <!-- تاج طلایی کوچک -->
+    <path d="M124 58 L114 44 L126 50 L136 38 L146 50 L158 44 L148 58 Z" fill="url(#hornG)" stroke="#fff" stroke-width="1"/>
+
     <!-- شاخ طلایی -->
-    <path d="M126 78 L156 26 L142 84 Z" fill="url(#hornG)" stroke="#f59e0b" stroke-width="1.5"/>
-    <!-- گوش -->
-    <path d="M114 82 L106 54 L128 74 Z" fill="url(#faceG)"/>
-    <!-- سر و پوزه اسب شاخدار -->
-    <path d="M108 82 C134 72, 166 90, 178 118 L188 140 C192 152, 182 164, 168 164 L148 162 C138 176, 122 186, 100 186 L96 142 C94 114, 98 92, 108 82 Z" fill="url(#faceG)"/>
-    <!-- چشم بسته ناز -->
-    <path d="M138 116 Q146 124 154 116" fill="none" stroke="#4c1d95" stroke-width="4" stroke-linecap="round"/>
-    <!-- گونه صورتی -->
-    <ellipse cx="152" cy="134" rx="8" ry="5" fill="#f472b6" opacity="0.6"/>
+    <path d="M118 64 L142 16 L134 68 Z" fill="url(#hornG)"/>
+
+    <!-- صورت و بدن -->
+    <path d="M106 82 C134 70, 168 88, 178 116 L188 138 C192 150, 182 162, 168 162 L146 160 C136 174, 122 184, 102 184 L96 140 C94 112, 98 90, 106 82 Z" fill="#fff5f5" stroke="#fbcfe8" stroke-width="1.5"/>
+
+    <!-- چشم‌های درشت و گونه -->
+    <circle cx="144" cy="116" r="10" fill="#4c1d95"/>
+    <circle cx="142" cy="113" r="4" fill="#ffffff"/>
+    <ellipse cx="148" cy="134" rx="8" ry="4.5" fill="#f472b6" opacity="0.6"/>
+
+    <!-- ستاره سینه -->
+    <path d="M128 144 l3 6 6 1 -5 4 2 6 -6-3 -6 3 2-6 -5-4 6-1 z" fill="#fef08a" stroke="#d97706" stroke-width="1"/>
   </g>
-  <!-- ستاره‌های چشمک‌زن -->
-  <circle cx="58" cy="70" r="4" fill="#fde047">
-    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.5s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="198" cy="64" r="5" fill="#22d3ee">
-    <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
-  </circle>
-  <circle cx="192" cy="186" r="4" fill="#f472b6">
-    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
-  </circle>
 </svg>
