@@ -1,19 +1,7 @@
 (function () {
-  const VER = "20261220-fix4";
-  try {
-    if (localStorage.getItem("vitrin_build_ver") !== VER) {
-      localStorage.setItem("vitrin_build_ver", VER);
-      if ("caches" in window) {
-        caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
-      }
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.update()));
-      }
-    }
-  } catch (_) {}
-
   if (document.getElementById("vitrinUnicornSplash")) return;
 
+  const VER = "20261220-fix5";
   const splash = document.createElement("div");
   splash.id = "vitrinUnicornSplash";
   splash.style.cssText =
@@ -21,20 +9,17 @@
 
   const candidates = [
     "./assets/icons/vitrin-splash-custom.jpg",
-    "./assets/icons/vitrin-splash-custom.png",
-    "./assets/icons/vitrin-splash-custom.webp",
+    "./assets/icons/vitrin-unicorn-splash.svg",
     "./assets/icons/vitrin-logo-1.svg"
   ];
   let idx = 0;
 
   const img = document.createElement("img");
   img.alt = "Vitrin Live";
-  img.style.cssText = "width:min(86vw,360px);max-height:72vh;object-fit:contain;border-radius:22px;box-shadow:0 0 32px rgba(251,191,36,.35);";
+  img.style.cssText = "width:min(86vw,360px);max-height:70vh;object-fit:contain;border-radius:22px;box-shadow:0 0 32px rgba(251,191,36,.35);";
   img.onerror = function () {
     idx += 1;
-    if (idx < candidates.length) {
-      this.src = candidates[idx] + "?v=" + VER;
-    }
+    if (idx < candidates.length) this.src = candidates[idx] + "?v=" + VER;
   };
   img.src = candidates[0] + "?v=" + VER;
 
@@ -57,9 +42,9 @@
   const hide = () => {
     splash.style.opacity = "0";
     splash.style.visibility = "hidden";
-    setTimeout(() => splash.remove(), 380);
+    setTimeout(() => splash.remove(), 360);
   };
   skip.addEventListener("click", hide);
-  window.addEventListener("load", () => setTimeout(hide, 1200));
-  setTimeout(hide, 3000);
+  window.addEventListener("load", () => setTimeout(hide, 1300));
+  setTimeout(hide, 3200);
 })();
