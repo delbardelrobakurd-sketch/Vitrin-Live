@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#831843" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#060a14"/>
+    </radialGradient>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="124" fill="url(#aura)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="url(#silk)" stroke-width="7"/>
+  <path d="M256 106c-64 0-104 46-104 106 0 42 18 72 28 96-36 28-58 64-66 106h284c-8-42-30-78-66-106 10-24 28-54 28-96 0-60-40-106-104-106z" fill="none" stroke="url(#silk)" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M188 214c22-28 52-40 68-40s46 12 68 40" fill="none" stroke="#fde68a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M256 84l14 28 31 5-23 22 6 31-28-15-28 15 6-31-23-22 31-5z" fill="#fbbf24"/>
+</svg>
