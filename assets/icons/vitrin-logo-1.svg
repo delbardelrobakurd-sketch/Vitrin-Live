@@ -1,18 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c084fc"/>
-      <stop offset="50%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#f472b6"/>
-    </linearGradient>
-    <linearGradient id="v2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fde047"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
-    </linearGradient>
+    <radialGradient id="core3" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </radialGradient>
   </defs>
-  <rect x="26" y="26" width="204" height="204" rx="58" fill="#120b22" stroke="url(#bg2)" stroke-width="10">
-    <animate attributeName="rx" values="52;66;52" dur="2.8s" repeatCount="indefinite"/>
-  </rect>
-  <path d="M56 76L128 188L200 76" fill="none" stroke="url(#v2)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M88 76L128 138L168 76" fill="none" stroke="#f472b6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="106" fill="none" stroke="rgba(253,224,71,0.35)" stroke-width="6" stroke-dasharray="16 14"/>
+  <g>
+    <circle cx="128" cy="22" r="12" fill="#22d3ee"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="3.2s" repeatCount="indefinite"/>
+  </g>
+  <circle cx="128" cy="128" r="80" fill="url(#core3)"/>
+  <path d="M128 176s-46-28-60-58c-10-22 6-42 28-42 14 0 25 8 32 18 7-10 18-18 32-18 22 0 38 20 28 42-14 30-60 58-60 58z" fill="#14081d"/>
 </svg>
