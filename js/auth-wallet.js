@@ -23,48 +23,77 @@
     return raw;
   }
 
-  async function signInWithEmail(email) {
+  function isValidPhone(phone) {
+    const p = normalizePhone(phone);
+    return /^\+?[0-9]{10,15}$/.test(p);
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
+  }
+
+  async function signInWithEmailAndPhone(email, phone) {
     const client = getClient();
-    const clean = String(email || "").trim();
-    if (!client || !client.auth) return { ok: false, message: "سرویس ورود آماده نیست." };
-    if (!clean) return { ok: false, message: "ایمیل را وارد کنید." };
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    const cleanPhone = normalizePhone(phone);
+
+    if (!isValidEmail(cleanEmail)) {
+      return { ok: false, message: "وارد کردن ایمیل معتبر (مثل جیمیل) الزامی است." };
+    }
+    if (!isValidPhone(cleanPhone)) {
+      return { ok: false, message: "وارد کردن شماره موبایل معتبر الزامی است." };
+    }
+    if (!client || !client.auth) {
+      return { ok: false, message: "سرویس ورود آماده نیست." };
+    }
+
     try {
       const { error } = await client.auth.signInWithOtp({
-        email: clean,
-        options: { emailRedirectTo: location.origin }
+        email: cleanEmail,
+        options: {
+          emailRedirectTo: location.origin,
+          data: { phone: cleanPhone }
+        }
       });
       if (error) return { ok: false, message: error.message };
-      return { ok: true, message: "لینک ورود به ایمیل شما ارسال شد." };
+      try { localStorage.setItem("vitrin_pending_phone", cleanPhone); } catch (_) {}
+      return { ok: true, message: "کد یا لینک تایید به جیمیل شما ارسال شد (بدون هزینه پیامک)." };
     } catch (err) {
-      return { ok: false, message: err.message || "خطا در ارسال لینک ورود." };
+      return { ok: false, message: err.message || "خطا در ارسال تاییدیه ایمیل." };
     }
   }
 
-  async function signInWithPhone(phone) {
+  async function verifyEmailOtp(email, token) {
     const client = getClient();
-    const e164 = normalizePhone(phone);
-    if (!client || !client.auth) return { ok: false, message: "سرویس ورود آماده نیست." };
-    if (!e164) return { ok: false, message: "شماره را با پیش‌شماره وارد کنید (مثلاً 0912... یا +98912...)." };
-    try {
-      const { error } = await client.auth.signInWithOtp({ phone: e164 });
-      if (error) return { ok: false, message: error.message };
-      return { ok: true, phone: e164, message: "کد تایید پیامکی ارسال شد." };
-    } catch (err) {
-      return { ok: false, message: err.message || "خطا در ارسال کد پیامکی." };
-    }
-  }
-
-  async function verifyPhoneOtp(phone, token) {
-    const client = getClient();
-    const e164 = normalizePhone(phone);
+    const cleanEmail = String(email || "").trim().toLowerCase();
     const code = String(token || "").trim();
+    if (!isValidEmail(cleanEmail) || !code) {
+      return { ok: false, message: "ایمیل و کد تایید جیمیل را وارد کنید." };
+    }
     if (!client || !client.auth) return { ok: false, message: "سرویس ورود آماده نیست." };
-    if (!e164 || !code) return { ok: false, message: "شماره و کد تایید را وارد کنید." };
+
     try {
-      const { data, error } = await client.auth.verifyOtp({ phone: e164, token: code, type: "sms" });
+      const { data, error } = await client.auth.verifyOtp({
+        email: cleanEmail,
+        token: code,
+        type: "email"
+      });
       if (error) return { ok: false, message: error.message };
+
+      const user = data && data.user;
+      const savedPhone = (() => {
+        try { return localStorage.getItem("vitrin_pending_phone") || ""; } catch (_) { return ""; }
+      })();
+
+      if (user && savedPhone && typeof client.from === "function") {
+        await client
+          .from("profiles")
+          .upsert({ id: user.id, display_name: cleanEmail.split("@")[0] }, { onConflict: "id" })
+          .catch(() => {});
+      }
+
       await fetchCloudWallet();
-      return { ok: true, user: data && data.user, message: "ورود با شماره با موفقیت انجام شد." };
+      return { ok: true, user, message: "ثبت‌نام و احراز هویت با جیمیل تایید شد." };
     } catch (err) {
       return { ok: false, message: err.message || "کد تایید نامعتبر است." };
     }
@@ -160,18 +189,16 @@
     card.style.display = "none";
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong>ورود به حساب (ایمیل یا شماره)</strong>
+        <strong>ثبت‌نام و ورود (شماره + جیمیل الزامی)</strong>
         <span id="vblAuthStatus" style="font-size:11px;color:#94a3b8;">مهمان</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        <input id="vblAuthInput" type="text" placeholder="ایمیل یا شماره (مثلاً 0912... یا +98912...)" style="padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#0b1120;color:#fff;" />
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button type="button" class="btn btn-primary" id="vblSendEmailBtn">ورود با ایمیل</button>
-          <button type="button" class="btn" id="vblSendSmsBtn">کد پیامکی (SMS)</button>
-        </div>
-        <div id="vblOtpRow" style="display:none;grid-template-columns:1fr auto;gap:8px;">
-          <input id="vblOtpInput" type="text" inputmode="numeric" placeholder="کد ۶ رقمی پیامک" style="padding:10px;border-radius:10px;border:1px solid rgba(251,191,36,.45);background:#0b1120;color:#fff;" />
-          <button type="button" class="btn btn-primary" id="vblVerifySmsBtn">تایید کد</button>
+        <input id="vblEmailInput" type="email" required placeholder="جیمیل یا ایمیل (الزامی)" style="padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#0b1120;color:#fff;" />
+        <input id="vblPhoneInput" type="tel" required placeholder="شماره موبایل (الزامی: 0912... یا +98912...)" style="padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:#0b1120;color:#fff;" />
+        <button type="button" class="btn btn-primary" id="vblSendEmailOtpBtn">ارسال کد/لینک تایید به جیمیل</button>
+        <div id="vblEmailOtpRow" style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+          <input id="vblEmailOtpInput" type="text" inputmode="numeric" placeholder="کد تایید ارسال‌شده به جیمیل" style="padding:10px;border-radius:10px;border:1px solid rgba(251,191,36,.45);background:#0b1120;color:#fff;" />
+          <button type="button" class="btn btn-primary" id="vblVerifyEmailOtpBtn">تایید کد</button>
         </div>
         <button type="button" class="btn" id="vblSignOutBtn" style="display:none;font-size:12px;">خروج از حساب</button>
       </div>
@@ -181,7 +208,7 @@
       const user = await getSessionUser();
       const st = document.getElementById("vblAuthStatus");
       const outBtn = document.getElementById("vblSignOutBtn");
-      if (st) st.textContent = user ? (user.email || user.phone || "وارد شده") : "مهمان";
+      if (st) st.textContent = user ? (user.email || "وارد شده") : "مهمان";
       if (outBtn) outBtn.style.display = user ? "" : "none";
     };
 
@@ -195,33 +222,26 @@
     dock.addEventListener("click", () => setTimeout(syncVisibility, 30));
     host.parentNode.insertBefore(card, host.nextSibling);
 
-    let lastPhone = "";
-    card.querySelector("#vblSendEmailBtn").onclick = async () => {
-      const val = card.querySelector("#vblAuthInput").value;
-      const res = await signInWithEmail(val);
+    card.querySelector("#vblSendEmailOtpBtn").onclick = async () => {
+      const email = card.querySelector("#vblEmailInput").value;
+      const phone = card.querySelector("#vblPhoneInput").value;
+      const res = await signInWithEmailAndPhone(email, phone);
       alert(res.message);
     };
-    card.querySelector("#vblSendSmsBtn").onclick = async () => {
-      const val = card.querySelector("#vblAuthInput").value;
-      const res = await signInWithPhone(val);
+
+    card.querySelector("#vblVerifyEmailOtpBtn").onclick = async () => {
+      const email = card.querySelector("#vblEmailInput").value;
+      const code = card.querySelector("#vblEmailOtpInput").value;
+      const res = await verifyEmailOtp(email, code);
       alert(res.message);
       if (res.ok) {
-        lastPhone = res.phone || val;
-        card.querySelector("#vblOtpRow").style.display = "grid";
-      }
-    };
-    card.querySelector("#vblVerifySmsBtn").onclick = async () => {
-      const code = card.querySelector("#vblOtpInput").value;
-      const res = await verifyPhoneOtp(lastPhone, code);
-      alert(res.message);
-      if (res.ok) {
-        card.querySelector("#vblOtpRow").style.display = "none";
         await refreshAuthUI();
         const w = await fetchCloudWallet();
         const el = document.getElementById("vwpCoins");
         if (w && el) el.textContent = w.coins;
       }
     };
+
     card.querySelector("#vblSignOutBtn").onclick = async () => {
       const res = await signOut();
       alert(res.message);
@@ -233,9 +253,8 @@
 
   window.VitrinAuthWallet = {
     getSessionUser,
-    signInWithEmail,
-    signInWithPhone,
-    verifyPhoneOtp,
+    signInWithEmailAndPhone,
+    verifyEmailOtp,
     signOut,
     fetchCloudWallet,
     claimCloudWelcomeBonus,
