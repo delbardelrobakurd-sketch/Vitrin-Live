@@ -1,16 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="cam6" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f472b6"/>
-      <stop offset="50%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#c084fc"/>
+    <linearGradient id="goldCrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
+    <radialGradient id="coreBg" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="55%" stop-color="#ec4899"/>
+      <stop offset="100%" stop-color="#1e1035"/>
+    </radialGradient>
   </defs>
-  <circle cx="128" cy="128" r="110" fill="none" stroke="#fde047" stroke-width="6" stroke-dasharray="18 12">
-    <animateTransform attributeName="transform" type="rotate" from="360 128 128" to="0 128 128" dur="8s" repeatCount="indefinite"/>
+  <!-- مدار نقطه‌چین و نقطه چرخان مثل کد ۳ -->
+  <circle cx="128" cy="128" r="110" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="6" stroke-dasharray="16 14"/>
+  <g>
+    <circle cx="128" cy="18" r="12" fill="#22d3ee"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="3.2s" repeatCount="indefinite"/>
+  </g>
+  <!-- هسته مرکزی -->
+  <circle cx="128" cy="128" r="84" fill="url(#coreBg)">
+    <animate attributeName="r" values="82;86;82" dur="2.2s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="128" cy="128" r="88" fill="url(#cam6)"/>
-  <rect x="66" y="88" width="88" height="80" rx="18" fill="#ffffff"/>
-  <polygon points="154,116 196,92 196,164 154,140" fill="#ffffff"/>
-  <circle cx="110" cy="128" r="18" fill="#14081d"/>
+  <!-- تاج طلایی درخشان -->
+  <path d="M62 162L48 92l44 28 36-46 36 46 44-28-14 70H62zm12 18h108v16H74v-16z" fill="url(#goldCrown)" stroke="#fff7ed" stroke-width="2" stroke-linejoin="round"/>
 </svg>

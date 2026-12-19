@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="hornG" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="maneG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="faceG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+  </defs>
+  <!-- هاله چرخان دور اسب شاخدار -->
+  <circle cx="128" cy="128" r="108" fill="none" stroke="rgba(244,114,182,0.35)" stroke-width="4" stroke-dasharray="12 10">
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <!-- اسب شاخدار شناور -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,4; 0,-8; 0,4" dur="2.4s" repeatCount="indefinite"/>
+    <!-- یال رنگین‌کمانی -->
+    <path d="M112 72 C76 74, 58 106, 62 146 C64 170, 82 184, 96 188 C86 164, 90 140, 108 128 C96 116, 102 90, 118 82 Z" fill="url(#maneG)"/>
+    <!-- شاخ طلایی -->
+    <path d="M126 78 L156 26 L142 84 Z" fill="url(#hornG)" stroke="#f59e0b" stroke-width="1.5"/>
+    <!-- گوش -->
+    <path d="M114 82 L106 54 L128 74 Z" fill="url(#faceG)"/>
+    <!-- سر و پوزه اسب شاخدار -->
+    <path d="M108 82 C134 72, 166 90, 178 118 L188 140 C192 152, 182 164, 168 164 L148 162 C138 176, 122 186, 100 186 L96 142 C94 114, 98 92, 108 82 Z" fill="url(#faceG)"/>
+    <!-- چشم بسته ناز -->
+    <path d="M138 116 Q146 124 154 116" fill="none" stroke="#4c1d95" stroke-width="4" stroke-linecap="round"/>
+    <!-- گونه صورتی -->
+    <ellipse cx="152" cy="134" rx="8" ry="5" fill="#f472b6" opacity="0.6"/>
+  </g>
+  <!-- ستاره‌های چشمک‌زن -->
+  <circle cx="58" cy="70" r="4" fill="#fde047">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="198" cy="64" r="5" fill="#22d3ee">
+    <animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="192" cy="186" r="4" fill="#f472b6">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>
