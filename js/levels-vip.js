@@ -78,11 +78,32 @@
       `;
 
       card.querySelectorAll(".vrank-buy").forEach((btn) => {
-        btn.onclick = () => {
+        btn.onclick = async () => {
           const coins = Number(btn.dataset.coins || 0);
           const xp = Number(btn.dataset.xp || 0);
           const id = btn.dataset.id;
-          if (window.VitrinWallet) {
+          const client = (window.VitrinDB && window.VitrinDB.client) || window.supabaseClient || null;
+          let rpcOk = false;
+          if (client && typeof client.rpc === "function") {
+            try {
+              const { data, error } = await client.rpc("purchase_upgrade_atomic", {
+                p_upgrade_id: id,
+                p_coins: coins,
+                p_xp_gain: xp
+              });
+              if (!error && data && data.ok) {
+                rpcOk = true;
+                if (window.VitrinAuthWallet && typeof window.VitrinAuthWallet.fetchCloudWallet === "function") {
+                  const w = await window.VitrinAuthWallet.fetchCloudWallet();
+                  const el = document.getElementById("vwpCoins");
+                  if (w && el) el.textContent = w.coins;
+                }
+              } else if (data && data.message) {
+                return alert(data.message);
+              }
+            } catch (_) {}
+          }
+          if (!rpcOk && window.VitrinWallet) {
             const res = window.VitrinWallet.spendCoins(coins);
             if (!res.ok) return alert(res.reason);
             const el = document.getElementById("vwpCoins");
@@ -90,7 +111,7 @@
           }
           const cur = loadRank();
           if (!cur.owned.includes(id)) cur.owned.push(id);
-          cur.xp += xp;
+          cur.xp = rpcOk ? cur.xp : (cur.xp + xp);
           saveRank(cur);
           alert("آپشن فعال شد و امتیاز مقام شما افزایش یافت!");
           render();
