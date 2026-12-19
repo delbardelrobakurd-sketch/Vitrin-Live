@@ -1,23 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fffbeb"/>
-      <stop offset="40%" stop-color="#fbbf24"/>
-      <stop offset="100%" stop-color="#78350f"/>
-    </linearGradient>
-    <radialGradient id="bg4" cx="35%" cy="30%" r="75%">
-      <stop offset="0%" stop-color="#312e81"/>
-      <stop offset="65%" stop-color="#140928"/>
+    <radialGradient id="vOrb" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#3b1366"/>
+      <stop offset="58%" stop-color="#150829"/>
       <stop offset="100%" stop-color="#070312"/>
     </radialGradient>
+    <radialGradient id="vCyanGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="45%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="rgba(34,211,238,0)"/>
+    </radialGradient>
+    <filter id="cyanBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="orbClip">
+      <circle cx="128" cy="128" r="95"/>
+    </clipPath>
   </defs>
-  <circle cx="128" cy="128" r="114" fill="none" stroke="rgba(251,191,36,.45)" stroke-width="5" stroke-dasharray="16 12">
-    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="6s" repeatCount="indefinite"/>
+
+  <!-- هسته تیره -->
+  <circle cx="128" cy="128" r="100" fill="url(#vOrb)"/>
+
+  <!-- نوار متحرک نقطه‌چین -->
+  <circle cx="128" cy="128" r="113" fill="none" stroke="rgba(253,224,71,0.6)" stroke-width="4.5" stroke-dasharray="9 11" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="9s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="128" cy="128" r="98" fill="url(#bg4)" stroke="#22d3ee" stroke-width="2.5" stroke-opacity=".6"/>
-  <path d="M52 158 L42 90 L86 120 L128 66 L170 120 L214 90 L204 158 Z" fill="url(#g4)" stroke="#fef08a" stroke-width="2.5" stroke-linejoin="round"/>
-  <rect x="58" y="156" width="140" height="28" rx="10" fill="url(#g4)" stroke="#fffbeb" stroke-width="2"/>
-  <circle cx="128" cy="170" r="8" fill="#ec4899" stroke="#fef08a" stroke-width="1.5"/>
-  <circle cx="88" cy="170" r="5" fill="#22d3ee"/>
-  <circle cx="168" cy="170" r="5" fill="#22d3ee"/>
+
+  <!-- نور فیروزه‌ای گردان روی مدار -->
+  <g>
+    <circle cx="128" cy="15" r="16" fill="url(#vCyanGlow)" opacity="0.92"/>
+    <circle cx="128" cy="15" r="6.5" fill="#a5f3fc" filter="url(#cyanBlur)"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 128 128" to="360 128 128" dur="3.4s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- تاج طلایی سه‌بعدی داخل دایره -->
+  <g clip-path="url(#orbClip)">
+    <image href="./vitrin-crown-tarhpik.jpg" x="26" y="56" width="204" height="148" preserveAspectRatio="xMidYMid meet"/>
+  </g>
 </svg>
