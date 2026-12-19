@@ -2,10 +2,10 @@
   "name": "Vitrin Live | ویترین لایو",
   "short_name": "Vitrin",
   "description": "Live Showcase and Social Commerce Feed (ویترین زنده و فروشگاه آنلاین)",
-  "start_url": "./index.html",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#0f172a",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -14,5 +14,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "scope": "/"
 }

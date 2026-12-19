@@ -31,6 +31,17 @@ window.VitrinUI = (function () {
     bodyEl.appendChild(img);
     bodyEl.appendChild(meta);
     bodyEl.appendChild(note);
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "btn btn-primary";
+    shareBtn.style.marginTop = "12px";
+    shareBtn.textContent = "اشتراک‌گذاری لینک";
+    shareBtn.addEventListener("click", function () {
+      if (window.VitrinFeed && typeof window.VitrinFeed.shareRoomLink === "function") {
+        window.VitrinFeed.shareRoomLink(item);
+      }
+    });
+    bodyEl.appendChild(shareBtn);
 
     if (window.VitrinModal) window.VitrinModal.open("detailModal");
   }

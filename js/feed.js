@@ -12,7 +12,12 @@ window.VitrinFeed = (function () {
     const category = (options && options.category) || "all";
 
     const list = Array.isArray(items) && items.length ? items : (window.VitrinStore ? window.VitrinStore.loadAll() : []);
-    const filtered = list.filter((item) => {
+    const sorted = list.slice().sort((a, b) => {
+      const aReal = a.media_url && !String(a.media_url).includes("logo.png") ? 1 : 0;
+      const bReal = b.media_url && !String(b.media_url).includes("logo.png") ? 1 : 0;
+      return bReal - aReal;
+    });
+    const filtered = sorted.filter((item) => {
       const cat = item.category || (item.is_live ? "live" : "shop");
       const matchCat = category === "all" || cat === category;
       const hay = ((item.title || "") + " " + (item.description || "") + " " + (item.price || "")).toLowerCase();
@@ -70,5 +75,21 @@ window.VitrinFeed = (function () {
     });
   }
 
-  return { render };
+  
+  function shareRoomLink(item) {
+    const url = location.origin + "/?room=" + encodeURIComponent(item.id || "");
+    const title = item.title || "Vitrin Live";
+    if (navigator.share) {
+      navigator.share({ title, url }).catch(() => {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => alert("لینک کپی شد")).catch(() => prompt("لینک:", url));
+    } else {
+      prompt("لینک:", url);
+    }
+  }
+  window.VitrinFeedExtra = { shareRoomLink };
+
+  return { render, shareRoomLink };
 })();
